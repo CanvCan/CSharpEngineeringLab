@@ -1,0 +1,76 @@
+﻿<UserControl x:Class="Day01.XamlAndLayouts.Views.Ex03_StylesAndResources"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource AppBgBrush}"
+             Foreground="#E0E0E0">
+
+    <!--
+        EX 03 - PART 2: USING STYLES AND RESOURCES
+        Goal: Rebuild the 4 telemetry cards using only your styles (no repeated visual properties).
+    -->
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <WrapPanel Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <!-- TODO 1: Card 1 - ALTITUDE (124.5 m)
+                 Use: <Border Style="{StaticResource TelemetryCardStyle}">
+                 Inside: <StackPanel VerticalAlignment="Center">
+                   - TextBlock with Style="{StaticResource CardLabelStyle}" Text="ALTITUDE"
+                   - TextBlock with Style="{StaticResource CardValueStyle}" Text="124.5 m" -->
+
+            <Border Style="{StaticResource TelemetryCardStyle}">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource CardLabelStyle}"
+                               Text="ALTITUDE" />
+                    <TextBlock Style="{StaticResource CardValueStyle}"
+                               Text="124.5 m" />
+                </StackPanel>
+            </Border>
+
+
+            <!-- TODO 2: Card 2 - SPEED (18.2 m/s) using the same styles -->
+
+
+            <Border Style="{StaticResource TelemetryCardStyle}">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource CardLabelStyle}"
+                               Text="SPEED" />
+                    <TextBlock Style="{StaticResource CardValueStyle}"
+                               Text="18.2 m/s" />
+                </StackPanel>
+            </Border>
+
+
+            <!-- TODO 3: Card 3 - BATTERY (84 %)
+                 Use the same styles, and override ONLY the value TextBlock's Foreground
+                 with Foreground="{StaticResource AccentBrush}" -->
+
+            <Border Style="{StaticResource TelemetryCardStyle}">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource CardLabelStyle}"
+                               Text="BATTERY" />
+                    <TextBlock Style="{StaticResource CardValueStyle}"
+                               Text="84 %"
+                               Foreground="{StaticResource AccentBrush}" />
+                </StackPanel>
+            </Border>
+
+
+            <!-- TODO 4: Card 4 - PACKET LOSS (0)
+                 Use the same styles, and override ONLY the value TextBlock's Foreground
+                 with Foreground="#DCDCAA" -->
+
+            <Border Style="{StaticResource TelemetryCardStyle}">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource CardLabelStyle}"
+                               Text="PACKET LOSS" />
+                    <TextBlock Style="{StaticResource CardValueStyle}"
+                               Text="0"
+                               Foreground="#DCDCAA" />
+                </StackPanel>
+            </Border>
+
+
+        </WrapPanel>
+    </ScrollViewer>
+</UserControl>

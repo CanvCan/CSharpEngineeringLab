@@ -1,6 +1,6 @@
 <Solution>
-  <Folder Name="/Week01/" />
-  <Folder Name="/Week01/labs/">
+  <Folder Name="/week01-csharp-network/" />
+  <Folder Name="/week01-csharp-network/labs/">
     <Project Path="week01-csharp-network/labs/Day01.MemoryManagement/Day01.MemoryManagement.csproj" />
     <Project Path="week01-csharp-network/labs/Day02.CollectionsAndLinq/Day02.CollectionsAndLinq.csproj" />
     <Project Path="week01-csharp-network/labs/Day03.ThreadsAndSync/Day03.ThreadsAndSync.csproj" />
@@ -8,7 +8,21 @@
     <Project Path="week01-csharp-network/labs/Day05.ChannelsProducerConsumer/Day05.ChannelsProducerConsumer.csproj" />
     <Project Path="week01-csharp-network/labs/Day06.SocketsAndSerialization/Day06.SocketsAndSerialization.csproj" />
   </Folder>
-  <Folder Name="/Week01/telemetry/">
+  <Folder Name="/week01-csharp-network/telemetry/">
     <Project Path="week01-csharp-network/telemetry/Day07.TelemetryReceiver/Day07.TelemetryReceiver.csproj" />
+  </Folder>
+  <Folder Name="/week02-wpf-mvvm/" />
+  <Folder Name="/week02-wpf-mvvm/gcs/">
+    <Project Path="week02-wpf-mvvm/gcs/GcsApp.v1.Tests/GcsApp.v1.Tests.csproj" />
+    <Project Path="week02-wpf-mvvm/gcs/GcsApp.v1/GcsApp.v1.csproj" />
+  </Folder>
+  <Folder Name="/week02-wpf-mvvm/labs/">
+    <Project Path="week02-wpf-mvvm/labs/Day01.XamlAndLayouts/Day01.XamlAndLayouts.csproj" />
+    <Project Path="week02-wpf-mvvm/labs/Day02.DataBindingAndMvvm/Day02.DataBindingAndMvvm.csproj" />
+    <Project Path="week02-wpf-mvvm/labs/Day03.CollectionsAndConverters/Day03.CollectionsAndConverters.csproj" />
+    <Project Path="week02-wpf-mvvm/labs/Day04.UiThreadAndDispatcher/Day04.UiThreadAndDispatcher.csproj" />
+    <Project Path="week02-wpf-mvvm/labs/Day05.DiAndServices/Day05.DiAndServices.csproj" />
+    <Project Path="week02-wpf-mvvm/labs/Day06.ViewModelTesting.Tests/Day06.ViewModelTesting.Tests.csproj" />
+    <Project Path="week02-wpf-mvvm/labs/Day07.OperatorControls/Day07.OperatorControls.csproj" />
   </Folder>
 </Solution>
