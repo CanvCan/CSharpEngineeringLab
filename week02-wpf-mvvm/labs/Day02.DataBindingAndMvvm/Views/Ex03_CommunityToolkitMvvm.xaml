@@ -1,0 +1,169 @@
+<UserControl x:Class="Day02.DataBindingAndMvvm.Views.Ex03_CommunityToolkitMvvm"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource AppBgBrush}"
+             Foreground="#E0E0E0">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="EX 03 — COMMUNITYTOOLKIT.MVVM (SOURCE GENERATORS)" FontSize="16" FontWeight="Bold" />
+            <TextBlock
+                Text="Zero boilerplate INotifyPropertyChanged &amp; ICommand via [ObservableProperty] and [RelayCommand]."
+                Foreground="{StaticResource MutedTextBrush}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <!-- TODO 1: Row 1 - Horizontal StackPanel (Margin="0,0,0,20") with 4 Telemetry Cards
+             (Width="154", Height="90", Margin="0,0,12,0" on the first three; total width = 154*4 + 12*3 = 652):
+             1. Label="CALLSIGN"     | Text="{Binding Callsign}"
+             2. Label="ALTITUDE"     | Text="{Binding Altitude, StringFormat={}{0:F1} m}"
+             3. Label="FLIGHT MODE"  | Text="{Binding FlightMode}" (Foreground="{StaticResource AccentBrush}")
+             4. Label="PHASE"        | Text="{Binding FlightPhase}" -->
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,20">
+
+            <Border Style="{StaticResource TelemetryCardStyle}"
+                    Width="154"
+                    Height="90"
+                    Margin="0,0,12,0">
+
+                <StackPanel VerticalAlignment="Center">
+
+                    <TextBlock Text="CALLSIGN"
+                               Style="{StaticResource CardLabelStyle}" />
+
+                    <TextBlock Text="{Binding Callsign}"
+                               Style="{StaticResource CardValueStyle}" />
+
+                </StackPanel>
+
+            </Border>
+
+
+            <Border Style="{StaticResource TelemetryCardStyle}"
+                    Width="154"
+                    Height="90"
+                    Margin="0,0,12,0">
+
+                <StackPanel VerticalAlignment="Center">
+
+                    <TextBlock Text="ALTITUDE (LIVE)"
+                               Style="{StaticResource CardLabelStyle}" />
+
+                    <TextBlock Text="{Binding Altitude, StringFormat={}{0:F1} m}"
+                               Style="{StaticResource CardValueStyle}" />
+
+                </StackPanel>
+
+            </Border>
+
+
+            <Border Style="{StaticResource TelemetryCardStyle}"
+                    Width="154"
+                    Height="90"
+                    Margin="0,0,12,0">
+
+                <StackPanel VerticalAlignment="Center">
+
+                    <TextBlock Text="FLIGHT MODE"
+                               Style="{StaticResource CardLabelStyle}" />
+
+                    <TextBlock Text="{Binding FlightMode}"
+                               Style="{StaticResource CardValueStyle}"
+                               Foreground="{StaticResource AccentBrush}" />
+
+                </StackPanel>
+
+            </Border>
+
+
+            <Border Style="{StaticResource TelemetryCardStyle}"
+                    Width="154"
+                    Height="90"
+                    Margin="0,0,12,0">
+
+                <StackPanel VerticalAlignment="Center">
+
+                    <TextBlock Text="PHASE"
+                               Style="{StaticResource CardLabelStyle}" />
+
+                    <TextBlock Text="{Binding FlightPhase}"
+                               Style="{StaticResource CardValueStyle}" />
+
+                </StackPanel>
+
+            </Border>
+
+        </StackPanel>
+
+
+        <!-- TODO 2: Row 2 - Control Panel Border (same style & Width="652" as above):
+             Inside -> Vertical StackPanel:
+             - TextBlock: Text="EDIT CALLSIGN (TWOWAY)", Style="{StaticResource CardLabelStyle}"
+             - TextBox: Height="32", Padding="8,4", Margin="0,6,0,16",
+                        Background="{StaticResource CardBgBrush}", Foreground="#E0E0E0",
+                        BorderBrush="{StaticResource CardBorderBrush}", VerticalContentAlignment="Center",
+                        Text="{Binding Callsign, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+             - Horizontal StackPanel with 3 Buttons (Style="{StaticResource ToolbarButtonStyle}")
+               using Command="{Binding ...}" instead of Click="...":
+                 * Button 1: Content="CLIMB (+30m)", Margin="0,0,10,0", Command="{Binding ClimbCommand}"
+                 * Button 2: Content="DESCEND (-30m)", Margin="0,0,10,0", Command="{Binding DescendCommand}"
+                 * Button 3: Content="TOGGLE RTL", Command="{Binding ToggleRtlCommand}" -->
+
+        <Border Grid.Row="2"
+                Background="{StaticResource PanelBgBrush}"
+                BorderBrush="{StaticResource CardBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="16"
+                VerticalAlignment="Top"
+                Width="652"
+                HorizontalAlignment="Left">
+
+            <StackPanel Orientation="Vertical">
+
+                <TextBlock Text="EDIT CALLSIGN (TWOWAY)"
+                           Style="{StaticResource CardLabelStyle}" />
+
+                <TextBox Height="32"
+                         Padding="8,4"
+                         Margin="0,6,0,16"
+                         Background="{StaticResource CardBgBrush}"
+                         Foreground="#E0E0E0"
+                         BorderBrush="{StaticResource CardBorderBrush}"
+                         VerticalContentAlignment="Center"
+                         Text="{Binding Callsign, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                </TextBox>
+
+                <StackPanel Orientation="Horizontal">
+
+                    <Button Style="{StaticResource ToolbarButtonStyle}"
+                            Content="CLIMB (+30m)"
+                            Margin="0,0,10,0"
+                            Command="{Binding ClimbCommand}" />
+
+                    <Button Style="{StaticResource ToolbarButtonStyle}"
+                            Content="DESCEND (-30m)"
+                            Margin="0,0,10,0"
+                            Command="{Binding DescendCommand}" />
+
+                    <Button Style="{StaticResource ToolbarButtonStyle}"
+                            Content="TOGGLE RTL"
+                            Command="{Binding ToggleRtlCommand}" />
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+</UserControl>

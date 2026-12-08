@@ -1,0 +1,25 @@
+﻿<Window x:Class="Day02.DataBindingAndMvvm.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:Day02.DataBindingAndMvvm.Views"
+        Title="Day 02 — Data Binding &amp; MVVM"
+        Width="1000" Height="620"
+        Background="{StaticResource AppBgBrush}"
+        Foreground="#E0E0E0"
+        SizeToContent="WidthAndHeight">
+
+    <TabControl Background="{StaticResource AppBgBrush}" BorderThickness="0">
+        <TabItem Header="Ex01: DataContext &amp; Binding">
+            <views:Ex01_DataContextAndBinding />
+        </TabItem>
+        <TabItem Header="Ex02: Manual INotifyPropertyChanged">
+            <views:Ex02_ManualNotifyPropertyChanged />
+        </TabItem>
+        <TabItem Header="Ex03: CommunityToolkit.Mvvm">
+            <views:Ex03_CommunityToolkitMvvm />
+        </TabItem>
+        <TabItem Header="Ex04: Live Telemetry Panel">
+            <views:Ex04_LiveTelemetryPanel />
+        </TabItem>
+    </TabControl>
+</Window>
