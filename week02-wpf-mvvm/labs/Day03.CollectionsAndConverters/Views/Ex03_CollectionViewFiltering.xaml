@@ -1,0 +1,163 @@
+﻿<UserControl x:Class="Day03.CollectionsAndConverters.Views.Ex03_CollectionViewFiltering"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:Day03.CollectionsAndConverters.Converters"
+             Background="{StaticResource AppBgBrush}"
+             Foreground="#E0E0E0">
+
+    <UserControl.Resources>
+        <conv:BatteryToBrushConverter x:Key="BatteryBrushConv" />
+        <conv:BoolToVisibilityConverter x:Key="BoolVisConv" />
+    </UserControl.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="EX 03 — ICOLLECTIONVIEW FILTERING &amp; SORTING" FontSize="16" FontWeight="Bold" />
+            <TextBlock
+                Text="Non-destructive live filtering and sorting over ObservableCollection without mutating source data."
+                Foreground="{StaticResource MutedTextBrush}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <!-- TODO 1: Filter Bar Border (Grid.Row="1", Margin="0,0,0,14", Padding="12")
+             Inside a WrapPanel / StackPanel (Orientation="Horizontal"):
+             - TextBox for Callsign search (Width="180", Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}")
+             - ComboBox for Role filter (Width="120", ItemsSource="{Binding AvailableRoles}", SelectedItem="{Binding SelectedRole}")
+             - CheckBox Content="ARMED ONLY" IsChecked="{Binding OnlyArmed}"
+             - CheckBox Content="SORT BY LOWEST BATTERY" IsChecked="{Binding SortByLowestBattery}"
+             - Button Content="RESET" Command="{Binding ClearFiltersCommand}" -->
+
+        <Border Grid.Row="1"
+                Background="{StaticResource PanelBgBrush}"
+                BorderBrush="{StaticResource CardBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Margin="0,0,0,14"
+                Padding="12">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+
+                <TextBlock Text="SEARCH:"
+                           Foreground="{StaticResource MutedTextBrush}"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0" />
+
+                <TextBox Width="180"
+                         Style="{StaticResource DarkTextBoxStyle}"
+                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         VerticalContentAlignment="Center"
+                         Padding="6,4"
+                         Margin="0,0,16,0" />
+
+                <TextBlock Text="ROLE:"
+                           Foreground="{StaticResource MutedTextBrush}"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0" />
+
+                <ComboBox Width="120"
+                          Style="{StaticResource DarkComboBoxStyle}"
+                          ItemsSource="{Binding AvailableRoles}"
+                          SelectedItem="{Binding SelectedRole}"
+                          VerticalContentAlignment="Center"
+                          Margin="0,0,16,0" />
+
+                <CheckBox Content="ARMED ONLY"
+                          Style="{StaticResource DarkCheckBoxStyle}"
+                          IsChecked="{Binding OnlyArmed}"
+                          Foreground="#E0E0E0"
+                          VerticalAlignment="Center"
+                          Margin="0,0,16,0" />
+
+                <CheckBox Content="SORT BY LOWEST BATTERY"
+                          Style="{StaticResource DarkCheckBoxStyle}"
+                          IsChecked="{Binding SortByLowestBattery}"
+                          Foreground="#E0E0E0"
+                          VerticalAlignment="Center"
+                          Margin="0,0,16,0" />
+
+                <Button Style="{StaticResource ToolbarButtonStyle}"
+                        Content="RESET"
+                        Command="{Binding ClearFiltersCommand}" />
+            </StackPanel>
+        </Border>
+
+
+        <!-- TODO 2: Filtered ListBox (Grid.Row="2", ItemsSource="{Binding FilteredDronesView}")
+             Use an ItemTemplate showing Callsign, Role, ARMED badge, Altitude, and BatteryPercent (with BatteryBrushConv) -->
+
+        <ListBox Grid.Row="2"
+                 ItemsSource="{Binding FilteredDronesView}"
+                 Background="{StaticResource PanelBgBrush}"
+                 BorderBrush="{StaticResource CardBorderBrush}"
+                 HorizontalContentAlignment="Stretch">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{StaticResource CardBgBrush}"
+                            BorderBrush="{StaticResource CardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Margin="0,3"
+                            Padding="12,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="120" />
+                                <ColumnDefinition Width="120" />
+                                <ColumnDefinition Width="100" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Callsign and ARMED Badge -->
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Callsign}"
+                                           FontWeight="Bold"
+                                           FontSize="14"
+                                           Foreground="{StaticResource AccentBrush}" />
+
+                                <Border Background="#5A1D1D"
+                                        BorderBrush="#F48771"
+                                        BorderThickness="1"
+                                        CornerRadius="3"
+                                        Padding="6,1"
+                                        Margin="10,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Visibility="{Binding IsArmed, Converter={StaticResource BoolVisConv}}">
+                                    <TextBlock Text="ARMED"
+                                               FontSize="10"
+                                               FontWeight="Bold"
+                                               Foreground="#F48771" />
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Role -->
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding Role}"
+                                       Foreground="#9CDCFE"
+                                       VerticalAlignment="Center" />
+
+                            <!-- Altitude -->
+                            <TextBlock Grid.Column="2"
+                                       Text="{Binding Altitude, StringFormat='ALT: {0:F0} m'}"
+                                       Foreground="{StaticResource PrimaryTextBrush}"
+                                       VerticalAlignment="Center" />
+
+                            <!-- Battery (Dynamic Brush via Converter) -->
+                            <TextBlock Grid.Column="3"
+                                       Text="{Binding BatteryPercent, StringFormat='BAT: {0:F0}%'}"
+                                       Foreground="{Binding BatteryPercent, Converter={StaticResource BatteryBrushConv}}"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+    </Grid>
+</UserControl>

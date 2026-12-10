@@ -1,0 +1,24 @@
+﻿<Window x:Class="Day03.CollectionsAndConverters.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:Day03.CollectionsAndConverters.Views"
+        mc:Ignorable="d"
+        Title="Day 03 — Collections, DataTemplates &amp; ValueConverters"
+        Height="680" Width="1050"
+        Background="{StaticResource AppBgBrush}"
+        SizeToContent="WidthAndHeight">
+
+    <TabControl Background="Transparent" BorderThickness="0">
+        <TabItem Header="Ex01: Collections &amp; DataTemplates">
+            <views:Ex01_CollectionsAndDataTemplates />
+        </TabItem>
+        <TabItem Header="Ex02: ValueConverters">
+            <views:Ex02_ValueConverters />
+        </TabItem>
+        <TabItem Header="Ex03: CollectionView Filtering">
+            <views:Ex03_CollectionViewFiltering />
+        </TabItem>
+    </TabControl>
+</Window>

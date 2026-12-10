@@ -1,0 +1,165 @@
+<UserControl x:Class="Day03.CollectionsAndConverters.Views.Ex01_CollectionsAndDataTemplates"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource AppBgBrush}"
+             Foreground="#E0E0E0">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="EX 01 — OBSERVABLE COLLECTION, DATA TEMPLATES &amp; MASTER-DETAIL" FontSize="16"
+                       FontWeight="Bold" />
+            <TextBlock
+                Text="Two-level change notification (collection + item), custom row templates, and SelectedItem binding."
+                Foreground="{StaticResource MutedTextBrush}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="340" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- TODO 1: Column 0 — Master Fleet List
+                 Use a DockPanel:
+                 - Top StackPanel (Orientation="Horizontal", Margin="0,0,0,10") with 3 buttons:
+                   * ADD UAV (Command="{Binding AddDroneCommand}")
+                   * REMOVE (Command="{Binding RemoveSelectedCommand}")
+                   * DRAIN 10% (Command="{Binding SimulateDrainCommand}")
+                 - ListBox (ItemsSource="{Binding Drones}", SelectedItem="{Binding SelectedDrone}",
+                            Background="{StaticResource PanelBgBrush}", BorderBrush="{StaticResource CardBorderBrush}",
+                            HorizontalContentAlignment="Stretch"):
+                   Inside <ListBox.ItemTemplate> -> <DataTemplate>:
+                   Render Callsign, Role, Altitude, and BatteryPercent in a compact Border/Grid -->
+
+            <DockPanel Grid.Column="0">
+
+                <StackPanel DockPanel.Dock="Top"
+                            Orientation="Horizontal"
+                            Margin="0,0,0,10">
+
+                    <Button Style="{StaticResource ToolbarButtonStyle}"
+                            Content="ADD UAV"
+                            Command="{Binding AddDroneCommand}" />
+
+                    <Button Style="{StaticResource ToolbarButtonStyle}"
+                            Content="REMOVE"
+                            Command="{Binding RemoveSelectedCommand}" />
+
+                    <Button Style="{StaticResource ToolbarButtonStyle}"
+                            Content="DRAIN 10%"
+                            Command="{Binding SimulateDrainCommand}" />
+
+                </StackPanel>
+
+                <ListBox ItemsSource="{Binding Drones}"
+                         SelectedItem="{Binding SelectedDrone}"
+                         Background="{StaticResource PanelBgBrush}"
+                         BorderBrush="{StaticResource CardBorderBrush}"
+                         HorizontalContentAlignment="Stretch">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{StaticResource CardBgBrush}"
+                                    CornerRadius="4"
+                                    Margin="0,2"
+                                    Padding="10,8">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0"
+                                               Text="{Binding Callsign}"
+                                               FontWeight="Bold"
+                                               Foreground="#4EC9B0" />
+
+                                    <TextBlock Grid.Row="0" Grid.Column="1"
+                                               Text="{Binding Role}"
+                                               Foreground="#9CDCFE" />
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0"
+                                               Text="{Binding Altitude, StringFormat='ALT: {0:F0} m'}"
+                                               Foreground="#CCCCCC"
+                                               Margin="0,4,0,0" />
+
+                                    <TextBlock Grid.Row="1" Grid.Column="1"
+                                               Text="{Binding BatteryPercent, StringFormat='BAT: {0:F0}%'}"
+                                               Foreground="#DCDCAA"
+                                               Margin="0,4,0,0" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+            </DockPanel>
+
+
+            <!-- TODO 2: Column 2 — Detail Panel
+                 Border (Background="{StaticResource PanelBgBrush}", BorderBrush="{StaticResource CardBorderBrush}",
+                         BorderThickness="1", CornerRadius="6", Padding="20",
+                         DataContext="{Binding SelectedDrone}"):
+                 Inside StackPanel:
+                 - Display Callsign, Role, Altitude, BatteryPercent, and IsArmed
+                 - Button Content="TOGGLE ARM STATE"
+                   Command="{Binding DataContext.ToggleSelectedArmCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" -->
+
+            <DockPanel Grid.Column="2">
+                <Border Background="{StaticResource PanelBgBrush}"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="20"
+                        DataContext="{Binding SelectedDrone}">
+
+                    <StackPanel>
+                        <TextBlock Text="{Binding Callsign}"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Foreground="#4EC9B0"
+                                   Margin="0,0,0,4" />
+
+                        <TextBlock Text="{Binding Role, StringFormat='ROLE: {0}'}"
+                                   FontSize="13"
+                                   Foreground="#9CDCFE"
+                                   Margin="0,0,0,16" />
+
+                        <TextBlock Text="{Binding Altitude, StringFormat='ALTITUDE: {0:F1} m'}"
+                                   FontSize="14"
+                                   Foreground="#CCCCCC"
+                                   Margin="0,0,0,8" />
+
+                        <TextBlock Text="{Binding BatteryPercent, StringFormat='BATTERY: {0:F0}%'}"
+                                   FontSize="14"
+                                   Foreground="#DCDCAA"
+                                   Margin="0,0,0,8" />
+
+                        <TextBlock Text="{Binding IsArmed, StringFormat='ARMED: {0}'}"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#CE9178"
+                                   Margin="0,0,0,20" />
+
+                        <Button Style="{StaticResource ToolbarButtonStyle}"
+                                Content="TOGGLE ARM STATE"
+                                HorizontalAlignment="Left"
+                                Command="{Binding DataContext.ToggleSelectedArmCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                    </StackPanel>
+
+                </Border>
+            </DockPanel>
+
+        </Grid>
+    </Grid>
+</UserControl>
