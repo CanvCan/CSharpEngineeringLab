@@ -53,8 +53,10 @@ public partial class TelemetryMonitorViewModel : ObservableObject, IDisposable
     {
         _ = _dispatcher.InvokeAsync(() =>
         {
-            LiveReadout =
-                $"ALT: {sample.AltitudeMeters:F1} m  |  SPD: {sample.GroundSpeedMs:F1} m/s  |  BAT: {sample.BatteryPercent:F1}%";
+            // Use InvariantCulture so numeric formatting always uses '.' instead of OS locale separators (e.g. ',' in tr-TR),
+            // ensuring consistent telemetry readouts across machines and deterministic unit tests.
+            LiveReadout = FormattableString.Invariant(
+                $"ALT: {sample.AltitudeMeters:F1} m  |  SPD: {sample.GroundSpeedMs:F1} m/s  |  BAT: {sample.BatteryPercent:F1}%");
 
             RecentSamples.Insert(0, sample);
             if (RecentSamples.Count > 20)
