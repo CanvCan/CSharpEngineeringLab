@@ -1,0 +1,46 @@
+<UserControl x:Class="Day07.OperatorControls.Controls.AlertFeedControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <!--
+        TODO 6 (Alert Feed Layout & Empty/Unread Semantics):
+        - Bind UnreadCount to the header counter, Alerts to ListBox.ItemsSource, and ClearCommand to Clear button
+          using ElementName=Root.
+        - Format UnreadCount clearly (e.g., "Alerts (0)" or badge) and verify ClearCommand disables/enables
+          properly when there are no alerts (if CanExecute is wired in ViewModel).
+        - Do not set DataContext=this so external ViewModels remain the single source of truth.
+    -->
+
+    <Border Padding="12,8"
+            CornerRadius="6"
+            BorderThickness="1"
+            BorderBrush="#3A4252"
+            Background="#1A202C">
+        <DockPanel>
+            <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="0,0,0,8">
+                <TextBlock DockPanel.Dock="Left"
+                           VerticalAlignment="Center"
+                           FontWeight="Bold"
+                           Foreground="#F3F6FA"
+                           Text="{Binding UnreadCount, ElementName=Root, Mode=OneWay, StringFormat=Alerts ({0})}" />
+
+                <Button DockPanel.Dock="Right"
+                        Content="Clear"
+                        Command="{Binding ClearCommand, ElementName=Root}"
+                        Padding="10,4" />
+            </DockPanel>
+
+            <ListBox ItemsSource="{Binding Alerts, ElementName=Root}"
+                     Background="#12161F"
+                     Foreground="#E2E8F0"
+                     BorderBrush="#2D3748"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,2" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+    </Border>
+</UserControl>

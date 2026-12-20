@@ -1,0 +1,71 @@
+<UserControl x:Class="Day07.OperatorControls.Controls.FlightArmingPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <!--
+        TODO 4 (Command Wiring & Arming Safety Affordance):
+        - Bind ARM, DISARM, and RTL buttons to ArmCommand, DisarmCommand, and RtlCommand via ElementName=Root.
+        - Reflect IsArmed visually (e.g., status badge/text "ARMED" vs "DISARMED" and button enabled/emphasis state)
+          without mutating IsArmed inside XAML triggers.
+        - Keep CanExecute evaluation working naturally so WPF disables unavailable actions automatically.
+    -->
+    <Border Padding="12,8" CornerRadius="6" BorderThickness="1">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="BorderBrush" Value="#3A4252" />
+                <Setter Property="Background" Value="#1A202C" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsArmed, ElementName=Root}" Value="True">
+                        <Setter Property="BorderBrush" Value="#E09F3E" />
+                        <Setter Property="Background" Value="#332614" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+
+        <DockPanel LastChildFill="False">
+            <Border DockPanel.Dock="Left"
+                    Padding="8,4"
+                    Margin="0,0,12,0"
+                    CornerRadius="4"
+                    VerticalAlignment="Center">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="#2D3748" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsArmed, ElementName=Root}" Value="True">
+                                <Setter Property="Background" Value="#9C4221" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock FontWeight="SemiBold" Foreground="#F7FAFC">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="DISARMED" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsArmed, ElementName=Root}" Value="True">
+                                    <Setter Property="Text" Value="ARMED" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Border>
+
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="ARM"
+                        Command="{Binding ArmCommand, ElementName=Root}"
+                        Padding="12,6"
+                        Margin="0,0,8,0" />
+                <Button Content="DISARM"
+                        Command="{Binding DisarmCommand, ElementName=Root}"
+                        Padding="12,6"
+                        Margin="0,0,8,0" />
+                <Button Content="RTL"
+                        Command="{Binding RtlCommand, ElementName=Root}"
+                        Padding="12,6" />
+            </StackPanel>
+        </DockPanel>
+    </Border>
+</UserControl>

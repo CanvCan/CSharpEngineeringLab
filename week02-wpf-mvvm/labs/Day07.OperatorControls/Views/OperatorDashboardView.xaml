@@ -1,0 +1,50 @@
+<UserControl x:Class="Day07.OperatorControls.Views.OperatorDashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Day07.OperatorControls.Controls">
+    <!--
+        TODO 10 (Dashboard Composition & Two-Way/One-Way DataContext Bindings):
+        - Bind the three TelemetryBadgeControl instances to AltitudeText/IsBatteryWarning, SpeedText, and
+          BatteryText/IsBatteryWarning from OperatorConsoleViewModel.
+        - Bind FlightArmingPanel's ArmCommand, DisarmCommand, RtlCommand, and IsArmed to the ViewModel.
+        - Bind AlertFeedControl's UnreadCount, Alerts, and ClearCommand to the ViewModel.
+        - Double-check binding directions: readouts/feeds OneWay, commands/flags matching ViewModel contracts.
+    -->
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <UniformGrid Columns="3" Margin="0,0,0,12">
+            <controls:TelemetryBadgeControl Label="ALT"
+                                            Unit="m"
+                                            Value="{Binding AltitudeText, Mode=OneWay}"
+                                            IsWarning="{Binding IsBatteryWarning, Mode=OneWay}"
+                                            Margin="0,0,8,0" />
+            <controls:TelemetryBadgeControl Label="SPD"
+                                            Unit="m/s"
+                                            Value="{Binding SpeedText, Mode=OneWay}"
+                                            IsWarning="False"
+                                            Margin="0,0,8,0" />
+            <controls:TelemetryBadgeControl Label="BAT"
+                                            Unit="%"
+                                            Value="{Binding BatteryText, Mode=OneWay}"
+                                            IsWarning="{Binding IsBatteryWarning, Mode=OneWay}" />
+        </UniformGrid>
+
+        <controls:FlightArmingPanel Grid.Row="1"
+                                    Margin="0,0,0,12"
+                                    ArmCommand="{Binding ArmCommand}"
+                                    DisarmCommand="{Binding DisarmCommand}"
+                                    RtlCommand="{Binding RtlCommand}"
+                                    IsArmed="{Binding IsArmed, Mode=OneWay}" />
+
+        <controls:AlertFeedControl Grid.Row="2"
+                                   UnreadCount="{Binding UnreadCount, Mode=OneWay}"
+                                   Alerts="{Binding Alerts, Mode=OneWay}"
+                                   ClearCommand="{Binding ClearAlertsCommand}" />
+    </Grid>
+</UserControl>
